@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anish💕sathya</title><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js" integrity="sha512-+EeCylkt9WHJk5tGJxYdecHOcXFRME7qnbsfeMsdQL6NUPYm2+uGFmyleEqsmVoap/f3dN/sc3BX9t9kHXkHHg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+    body {
+    margin: 0;
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to right, #ea0808, #d76d77, #fb7bff);
+    background-repeat: no-repeat;
+}
+.glass{
+    margin-top: 20px;
+    padding: 20px 30px;
+    font-size: clamp(18px, 4vw, 40px);
+    text-align: center;
+    color:#3A0519;
+}
+.btn{
+
+    width: 80%;
+    max-width: 250px;
+    height: 50px;
+    margin-top: 40px;
+    border-radius: 20px;
+    font-size: 18px;
+    background: linear-gradient(to right,#1C0770,#FF6500);
+}
+.box{
+    width: 80%;
+    max-width: 300px;
+    height: auto;
+    margin-top: 40px;
+    border: 3px solid rgb(86, 3, 3);
+    border-radius: 10px;
+}
+img{
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.word{
+    position: absolute;
+    font-size: 30px;
+    font-weight: 700;
+    animation: floatUp linear forwards;
+    white-space: nowrap;
+}
+@keyframes floatUp {
+    0%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+    
+}
+
+</style>
+</head>
+<body>
+ <div class="glass">5 years of love ❤️sathya💓anish</div>
+ <div class="box"><img src="charminar.png"></div>
+ <button class="btn" onclick="generatePDF()">open the heart💌</button>
+ <script>
+    var words=["love💓","sathyanish💕","neeum🤍naanum","26/02/2021","lovee💘u anish💌","thursday💖","miss u💜","anish🤍sathya","😍"
+    ,"26/02/2026🤎","5 year of 💘kadhal","mylife💛","i Love💘 you"];
+
+function createWord(){
+    var word=document.createElement("div");
+    word.className="word";
+    word.innerHTML=words[Math.floor(Math.random()*words.length)];
+    word.style.left=Math.random()*100+"vw";
+    word.style.bottom="-20px";
+    word.style.color="hsl("+Math.random()*360+",100%,70%)";
+
+    var duration=Math.random()*5+5;
+    word.style.animationDuration=duration+"s";
+
+    document.body.appendChild(word);
+
+    setTimeout(function(){
+        word.remove();
+    },duration*1000);
+}
+
+setInterval(createWord, 300);
+
+function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF("p", "pt", "a4");
+
+            const paragraph = `happieee 5th year love anniversary Anishh...
+                               na unkoooda irunthu 5 years aayiduchu nu ninacha namabvey mudila..enaku love a ellam veliya express panna theriyathu...but unmela na niraya love kadhal anbu paasam kovam enna ellam undumoo athu ellamey vechiruken athaum unkita tha kaatiruken..nee epdi en life la kidachanu ninachaley unexpected ah thaa iruku...na unna love pannanum nu entha plan um pannala..athu enna magical nu theriyala unna love panniruken , unkoooda na irukum podhu na rompa happy ah thaa irunthen...ipo irukatha ninacha konjam feelings ah thaa iruku...un kaal seriyana aprm nee enna paaka varuva nu namburen...intha 5 years speed ahh pona mathiri iruku..na pannathula nee impress aaguviya nu la therilaa..etho en brain a use panni etho panniruken..
+                               enaku unna rombavey pudikum...na nambura orey aalu nee mattum thhaaa...epovum enkoodavey irupiyaaa,,,vera enaku enna sollanumnu therilaa....propose panren 
+                               i love u.....naaa unna love panren...enakaana person neee mattum thaaaa,,,,,aprm enna seekramavey kalyanam pannikoo...na unkooda vaazhra dayskaga wait pannitu iruken..unkoooda na niraya days sanda potruken pesama irunthuruken  vittutu porenu kooda solliruken aana unna pirinji irukatha ennala ninachi kooda vaazha mudiyathu..ennaikumeyy enaku nee oru husband ahh venum..naa vaazkkai la eh entha kavala um illama santhosama iruntha days na namma hyderabad la iruntha days thaa...anga en aasai ellam solluven mostly fulfill panni kuduthuruka...antha days la thirumb varumanu therila..aana epovum delete aagatha memories ah en mansula irukum..unkooda nit time daily walking...juice kudika porathu..tankbund ku evlo distance ah irunthalum nadanthu povom...evlo azhagana naatkal en vaazhkai la..love uu  sooooo much..en vaaiyala solla intha vaarthai enaku theriyathu..athaaa intha letter sollidren....miss u ippadikku un kaadhal manaivi sathyaaa...
+
+
+                                                                                  lovingly,
+                                                                                  your wife,
+                                                                                  sathyaaa....
+                                                                                  26/02/2026.           
+            
+            `.repeat(1); // makes it BIG
+
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const margin = 40;
+            const maxLineWidth = pageWidth - margin * 2;
+
+            const lines = doc.splitTextToSize(paragraph, maxLineWidth);
+
+            let y = 60;
+
+            lines.forEach(function(line) {
+                if (y > pageHeight - 40) {
+                    doc.addPage();
+                    y = 60;
+                }
+                doc.text(line, margin, y);
+                y += 20;
+            });
+
+            doc.save("sathyanish.pdf");
+        }
+    </script>
+
+
+   
+    
+</body>
+</html>
